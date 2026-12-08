@@ -1,0 +1,16 @@
+# JoiVis — Cloudflare Workers (static assets only, tanpa Worker script)
+# Dokumentasi: https://developers.cloudflare.com/workers/static-assets/
+# Deploy: npm run deploy   (setelah `npm install` dan `npx wrangler login`)
+#
+# Catatan: Worker header COOP/COEP untuk FFmpeg multi-thread pernah dicoba,
+# tetapi core MT deadlock saat encode di pengujian Chromium sehingga tidak
+# dipakai. Aplikasi memakai core single-thread + preset x264 cepat.
+
+name = "joivis-studio"
+compatibility_date = "2026-12-07"
+
+[assets]
+# Seluruh aplikasi adalah satu file di root repo (index.html).
+# File lain di repo dikecualikan dari unggahan lewat .assetsignore.
+directory = "."
+not_found_handling = "404-page"
